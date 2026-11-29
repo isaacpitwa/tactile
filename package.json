@@ -2,8 +2,12 @@
   "name": "tactile-monorepo",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18" },
-  "workspaces": ["tooling/cli"],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "tooling/cli"
+  ],
   "scripts": {
     "tokens": "tsx tooling/codegen/src/tokens.ts",
     "tokens:check": "tsx tooling/codegen/src/tokens.ts --check",
@@ -14,12 +18,23 @@
     "build": "npm run tokens && npm run registry && npm run sync",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test --experimental-strip-types tooling/**/*.test.ts",
-    "check": "npm run tokens:check && npm run registry:check && npm run spec:check && npm run typecheck && npm test"
+    "check": "npm run tokens:check && npm run registry:check && npm run spec:check && npm run typecheck && npm test",
+    "site": "tsx site/build.ts",
+    "version:set": "tsx tooling/release/version.ts set",
+    "version:check": "tsx tooling/release/version.ts check",
+    "release:notes": "tsx tooling/release/version.ts notes"
   },
   "devDependencies": {
     "@types/node": "^22",
+    "marked": "^18.3.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "yaml": "2.9.1"
-  }
+  },
+  "description": "Designed, animated mobile components with the same API, look and motion on Jetpack Compose, React Native and Flutter.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isaacpitwa/tactile.git"
+  },
+  "homepage": "https://isaacpitwa.github.io/tactile/"
 }

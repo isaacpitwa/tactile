@@ -33,7 +33,7 @@ export type RegistryIndex = {
   items: { name: string; slug: string; category: string; version: string; description: string; platforms: Platform[] }[];
 };
 
-export const DEFAULT_REGISTRY = process.env.TACTILE_REGISTRY ?? "https://tactile.dev/r";
+export const DEFAULT_REGISTRY = process.env.TACTILE_REGISTRY ?? "https://isaacpitwa.github.io/tactile/r";
 
 async function load(base: string, file: string): Promise<unknown> {
   if (/^https?:\/\//.test(base)) {
