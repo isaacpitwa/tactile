@@ -1,0 +1,58 @@
+{
+  "$description": "Tactile design tokens. The only source of motion, color, shape, type and haptics. Run `npm run tokens` to regenerate the Kotlin, TypeScript and Dart files.",
+  "version": "0.1.0",
+  "motion": {
+    "springs": {
+      "snappy":    { "durationMs": 150, "bounce": 0,    "doc": "Press feedback under the finger. Never overshoots." },
+      "settle":    { "durationMs": 350, "bounce": 0.2,  "doc": "Snapping to a detent, page or segment." },
+      "springy":   { "durationMs": 450, "bounce": 0.35, "doc": "Release from a drag, return from past an edge." },
+      "celebrate": { "durationMs": 500, "bounce": 0.45, "doc": "A completed action landing. At most once per interaction." },
+      "gentle":    { "durationMs": 550, "bounce": 0.1,  "doc": "Opening large surfaces and ambient change." },
+      "exact":     { "durationMs": 300, "bounce": 0,    "doc": "Numbers and chart values. Never overshoots." }
+    },
+    "roles": {
+      "press":   { "spring": "snappy",    "reduced": "instant" },
+      "release": { "spring": "springy",   "reduced": "fade" },
+      "snap":    { "spring": "settle",    "reduced": "fade" },
+      "value":   { "spring": "exact",     "reduced": "fade" },
+      "enter":   { "spring": "gentle",    "reduced": "fade" },
+      "exit":    { "spring": "settle",    "reduced": "fade" },
+      "success": { "spring": "celebrate", "reduced": "fade" },
+      "error":   { "spring": "settle",    "reduced": "fade" }
+    },
+    "reducedFadeMs": 200
+  },
+  "color": {
+    "light": {
+      "surface":        "#F3F4F6",
+      "surfaceRaised":  "#FFFFFF",
+      "onSurface":      "#121316",
+      "onSurfaceMuted": "#5D6170",
+      "outline":        "#D9DBE1",
+      "accent":         "#3D5AFE",
+      "onAccent":       "#FFFFFF",
+      "positive":       "#1E9E5A",
+      "warning":        "#D98A00",
+      "critical":       "#D93A3A"
+    },
+    "dark": {
+      "surface":        "#0F1013",
+      "surfaceRaised":  "#1A1C21",
+      "onSurface":      "#F2F3F5",
+      "onSurfaceMuted": "#A2A6B3",
+      "outline":        "#2C2F36",
+      "accent":         "#6E82FF",
+      "onAccent":       "#0B0C10",
+      "positive":       "#3CCB7F",
+      "warning":        "#F2B53A",
+      "critical":       "#FF6B6B"
+    }
+  },
+  "shape": { "radiusSm": 8, "radiusMd": 14, "radiusLg": 22, "radiusFull": 999 },
+  "space": { "unit": 4 },
+  "type": {
+    "sizes":   { "caption": 12, "body": 15, "title": 17, "display": 28 },
+    "weights": { "regular": 400, "semibold": 600 }
+  },
+  "haptics": ["tick", "press", "success", "error"]
+}

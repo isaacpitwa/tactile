@@ -1,0 +1,12 @@
+{
+  "name": "tactile",
+  "version": "0.1.0",
+  "description": "Copy Tactile components into Jetpack Compose, React Native and Flutter projects.",
+  "type": "module",
+  "bin": { "tactile": "dist/index.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  }
+}

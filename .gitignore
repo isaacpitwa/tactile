@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Synced from components/ by `npm run sync`; never edited by hand.
+platforms/react-native/src/
+platforms/flutter/lib/src/
+platforms/flutter/lib/tactile.dart
+platforms/android/tactile/src/main/kotlin/
+
+# Platform build output
+platforms/android/.gradle/
+platforms/android/**/build/
+platforms/android/local.properties
+platforms/flutter/.dart_tool/
+platforms/flutter/build/
+platforms/flutter/pubspec.lock
+platforms/flutter/**/.flutter-plugins*

@@ -1,0 +1,27 @@
+name: Android (Compose)
+on:
+  pull_request:
+    paths: ["components/**", "tokens/**", "tooling/**", "platforms/android/**", ".github/workflows/android.yml"]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm run sync
+      - name: Install compile SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
+      - working-directory: platforms/android
+        run: ./gradlew :tactile:testDebugUnitTest :tactile:assembleRelease

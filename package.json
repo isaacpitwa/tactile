@@ -1,0 +1,25 @@
+{
+  "name": "tactile-monorepo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["tooling/cli"],
+  "scripts": {
+    "tokens": "tsx tooling/codegen/src/tokens.ts",
+    "tokens:check": "tsx tooling/codegen/src/tokens.ts --check",
+    "registry": "tsx tooling/codegen/src/registry.ts",
+    "registry:check": "tsx tooling/codegen/src/registry.ts --check",
+    "spec:check": "tsx tooling/spec-check/src/index.ts",
+    "sync": "tsx tooling/codegen/src/sync.ts",
+    "build": "npm run tokens && npm run registry && npm run sync",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-strip-types tooling/**/*.test.ts",
+    "check": "npm run tokens:check && npm run registry:check && npm run spec:check && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}

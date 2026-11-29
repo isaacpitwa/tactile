@@ -1,0 +1,20 @@
+name: React Native
+on:
+  pull_request:
+    paths: ["components/**", "tokens/**", "tooling/**", "platforms/react-native/**", ".github/workflows/react-native.yml"]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - working-directory: platforms/react-native
+        run: npm ci --ignore-scripts && npm run typecheck

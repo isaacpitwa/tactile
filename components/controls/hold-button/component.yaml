@@ -1,0 +1,58 @@
+name: HoldButton
+slug: hold-button
+category: controls
+version: 0.1.0
+description: >-
+  A button you press and hold to confirm. A fill sweeps across while the finger stays down; letting go
+  early springs the fill back, and reaching the end confirms with a haptic and a short pop.
+tags: [button, confirm, hold, destructive, progress]
+
+props:
+  label:
+    type: String
+    required: true
+    doc: Text shown on the button while idle and holding.
+  confirmedLabel:
+    type: String?
+    default: null
+    doc: Text shown after confirming. Falls back to `label` when null.
+  holdDurationMillis:
+    type: Int
+    default: 1200
+    doc: How long the finger must stay down to confirm, in milliseconds.
+  resetAfterMillis:
+    type: Int
+    default: 1000
+    doc: How long the confirmed state stays before the button resets, in milliseconds. 0 keeps it confirmed.
+  enabled:
+    type: Boolean
+    default: true
+    doc: When false the button is dimmed and ignores touches and accessibility actions.
+
+events:
+  onConfirm:
+    args: []
+    required: true
+    doc: Called once when the hold completes, or when a screen reader user activates the button.
+
+states: [idle, holding, confirmed, disabled]
+
+motion:
+  press: press        # scale down under the finger
+  fill: linear        # the fill tracks time, not a spring, so its end is predictable
+  cancel: release     # fill springs back when released early
+  confirm: success    # one pop when the hold completes
+
+haptics:
+  holdStart: tick
+  confirm: success
+
+a11y:
+  role: button
+  hint: Double tap to confirm.   # screen readers skip the hold: activation confirms directly
+  actions: [activate]
+
+platforms:
+  compose: { file: HoldButton.kt, version: 0.1.0 }
+  rn: { file: HoldButton.tsx, version: 0.1.0, dependencies: [react-native-reanimated, react-native-worklets], optionalDependencies: [expo-haptics] }
+  flutter: { file: hold_button.dart, version: 0.1.0 }

@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "tokensVersion": "0.1.0",
+  "items": [
+    {
+      "name": "HoldButton",
+      "slug": "hold-button",
+      "category": "controls",
+      "version": "0.1.0",
+      "description": "A button you press and hold to confirm. A fill sweeps across while the finger stays down; letting go early springs the fill back, and reaching the end confirms with a haptic and a short pop.",
+      "platforms": [
+        "compose",
+        "rn",
+        "flutter"
+      ]
+    }
+  ]
+}

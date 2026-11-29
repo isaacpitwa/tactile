@@ -1,0 +1,23 @@
+name: Flutter
+on:
+  pull_request:
+    paths: ["components/**", "tokens/**", "tooling/**", "platforms/flutter/**", ".github/workflows/flutter.yml"]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: npm ci
+      - run: npm run sync
+      - working-directory: platforms/flutter
+        run: flutter pub get && flutter analyze && flutter test

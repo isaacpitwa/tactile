@@ -1,0 +1,27 @@
+# HoldButton
+
+Use a hold button for actions that are hard to undo (deleting an account, cancelling an order, sending money) where a confirmation dialog would feel heavy. The hold is the confirmation.
+
+## Behaviour
+
+- The fill sweeps linearly over `holdDurationMillis`, so people can predict when it will finish.
+- Releasing early, or sliding off the button, springs the fill back. Pressing again continues from where the fill is.
+- Completing the hold plays the `success` haptic, pops the button back to full size, and shows `confirmedLabel` for `resetAfterMillis`.
+
+## Accessibility
+
+- Screen readers announce it as a button with the hint "Double tap to confirm." Activation confirms immediately: a timed hold is a barrier for switch and screen-reader users.
+- With reduced motion on, the press and pop become instant and the fill returns with a short fade.
+- The label is drawn twice (surface color and accent text color) and clipped to the fill, so contrast holds while the fill passes under the text.
+
+## Do and don't
+
+- Do use a verb in the label ("Hold to delete"), so the gesture is discoverable.
+- Don't use it for frequent or harmless actions; a normal button is faster.
+- Don't set `holdDurationMillis` below 600 ms: it starts to feel like a tap.
+
+## Platform notes
+
+- Compose: cancellation follows `waitForUpOrCancellation`, so a parent scroll that takes the gesture also cancels the hold.
+- React Native: built on `Pressable`, so `pressRetentionOffset` decides how far the finger may drift before cancelling.
+- Flutter: built on a raw `Listener`, cancelled when the pointer leaves the button's bounds.
