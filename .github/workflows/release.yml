@@ -1,9 +1,16 @@
 name: Release
 # Push a tag like v0.2.0 (or v0.2.0-beta.1 for a prerelease) to publish a GitHub release.
 # The tag must match every package's version and have a CHANGELOG.md section: npm run version:check -- v0.2.0
+# If a tag push did not start a run (GitHub can skip tags pushed with a repo's first branch), use
+# Actions > Release > Run workflow and enter the existing tag.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release, for example v0.1.0-alpha.1
+        required: true
 
 permissions:
   contents: write
@@ -12,9 +19,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ github.ref_name }}
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
