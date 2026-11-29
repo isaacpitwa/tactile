@@ -16,3 +16,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "tactile-android"
 include(":tactile")
+
+// The catalog app lives with the other apps at the repo root.
+include(":catalog")
+project(":catalog").projectDir = file("../../apps/android-catalog")

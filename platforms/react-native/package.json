@@ -1,12 +1,13 @@
 {
   "name": "@tactile/react-native",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "Tactile components for React Native. Same API, look and motion as the Compose and Flutter versions.",
   "license": "UNLICENSED",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "files": [
-    "src"
+    "src",
+    "!src/examples"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -15,8 +16,8 @@
   "peerDependencies": {
     "react": ">=19",
     "react-native": ">=0.87",
-    "react-native-reanimated": ">=4.8",
-    "react-native-worklets": ">=0.14",
+    "react-native-reanimated": ">=4.7",
+    "react-native-worklets": ">=0.13",
     "expo-haptics": "*"
   },
   "peerDependenciesMeta": {
@@ -26,10 +27,23 @@
   },
   "devDependencies": {
     "@types/react": "19.3.3",
-    "react": "19.3.1",
+    "react": "19.3.0",
     "react-native": "0.88.1",
-    "react-native-reanimated": "4.8.0",
-    "react-native-worklets": "0.14.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0",
     "typescript": "5.9.3"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isaacpitwa/tactile.git",
+    "directory": "platforms/react-native"
+  },
+  "homepage": "https://isaacpitwa.github.io/tactile/",
+  "keywords": [
+    "react-native",
+    "components",
+    "animation",
+    "reanimated",
+    "ui"
+  ]
 }

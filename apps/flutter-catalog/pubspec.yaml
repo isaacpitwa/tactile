@@ -1,0 +1,22 @@
+name: tactile_catalog
+description: "Tactile component catalog: every component, live, on Android, iOS and the web."
+publish_to: none
+version: 0.1.0-alpha.1+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  tactile:
+    path: ../../platforms/flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

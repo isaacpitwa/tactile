@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Tactile",
+    "slug": "tactile-catalog",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.tactile.catalog",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "dev.tactile.catalog.rn"
+    },
+    "experiments": {
+      "tsconfigPaths": false
+    }
+  }
+}
