@@ -1,7 +1,7 @@
 name: Android (Compose)
 on:
   pull_request:
-    paths: ["components/**", "tokens/**", "tooling/**", "platforms/android/**", ".github/workflows/android.yml"]
+    paths: ["components/**", "tokens/**", "tooling/**", "platforms/android/**", "apps/android-catalog/**", ".github/workflows/android.yml"]
   push:
     branches: [main]
 
@@ -24,4 +24,4 @@ jobs:
       - name: Install compile SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
       - working-directory: platforms/android
-        run: ./gradlew :tactile:testDebugUnitTest :tactile:assembleRelease
+        run: ./gradlew :tactile:testDebugUnitTest :tactile:assembleRelease :catalog:testDebugUnitTest :catalog:assembleDebug

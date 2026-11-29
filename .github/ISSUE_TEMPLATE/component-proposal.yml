@@ -1,0 +1,32 @@
+name: Propose a component
+description: Suggest a new designed interaction for all three platforms.
+labels: ["component proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A component earns its place if it's a designed interaction you'd otherwise spend a day building, not a wrapper around a system control. It has to work on Compose, React Native and Flutter.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: SwipeDeck
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: The interaction, step by step. Links to apps that do it well help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Parameters and events
+      description: A first draft of the API. It will become component.yaml.
+  - type: textarea
+    id: hard
+    attributes:
+      label: Hard parts
+      description: Gestures, accessibility, or platform differences you expect to be tricky.

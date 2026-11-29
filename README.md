@@ -1,79 +1,97 @@
+<div align="center">
+
 # Tactile
 
-Designed, animated mobile components for **Jetpack Compose, React Native and Flutter**: the same API, look and motion on all three.
+**Designed, animated mobile components for Jetpack Compose, React Native and Flutter, with the same API, look and motion on all three.**
 
-Copy a component into your app and own it, or depend on the package for your platform. Every component is one source file per platform, written from one spec, and is checked for parity in CI.
+[Website](https://isaacpitwa.github.io/tactile/) · [Components](https://isaacpitwa.github.io/tactile/components/) · [Getting started](https://isaacpitwa.github.io/tactile/docs/) · [Live catalog](https://isaacpitwa.github.io/tactile/preview/) · [Releases](https://github.com/isaacpitwa/tactile/releases)
 
-> Status: v0.1 scaffold. One component (`HoldButton`) runs end to end through tokens, spec, registry, CLI and all three platforms. "Tactile" is a working name; see the architecture doc for open decisions.
+[![Tooling](https://github.com/isaacpitwa/tactile/actions/workflows/tooling.yml/badge.svg)](https://github.com/isaacpitwa/tactile/actions/workflows/tooling.yml)
+[![Android](https://github.com/isaacpitwa/tactile/actions/workflows/android.yml/badge.svg)](https://github.com/isaacpitwa/tactile/actions/workflows/android.yml)
+[![React Native](https://github.com/isaacpitwa/tactile/actions/workflows/react-native.yml/badge.svg)](https://github.com/isaacpitwa/tactile/actions/workflows/react-native.yml)
+[![Flutter](https://github.com/isaacpitwa/tactile/actions/workflows/flutter.yml/badge.svg)](https://github.com/isaacpitwa/tactile/actions/workflows/flutter.yml)
+[![Website](https://github.com/isaacpitwa/tactile/actions/workflows/pages.yml/badge.svg)](https://github.com/isaacpitwa/tactile/actions/workflows/pages.yml)
 
-## Install a component
+</div>
+
+Tactile is a library of designed interactions (hold-to-confirm buttons, swipe decks, scrubbable charts), not primitives. Copy a component into your app and own the code, or depend on the package for your platform. Haptics, reduced motion, screen readers, RTL and dark mode are already handled.
+
+> **Status: 0.1.0-alpha.1.** The whole pipeline works end to end with the first component, [HoldButton](https://isaacpitwa.github.io/tactile/components/hold-button/). Eleven more are planned for 0.1.
+
+## Quick start
 
 ```bash
-npx tactile init          # detects Compose (settings.gradle), React Native (package.json) or Flutter (pubspec.yaml)
+npx tactile init              # detects Compose, React Native or Flutter
 npx tactile add hold-button
-npx tactile list
 ```
 
-`init` writes `tactile.json` with the target folder (and, for Compose, your app's package). `add` copies the component and the shared token file, rewrites Kotlin packages to live under your app, and tells you which React Native dependencies to install. Files you have edited are never overwritten unless you pass `--overwrite`.
+```kotlin
+HoldButton(label = "Hold to delete account", onConfirm = { viewModel.deleteAccount() })   // Compose
+```
 
-## How it fits together
+```tsx
+<HoldButton label="Hold to delete account" onConfirm={deleteAccount} />                    // React Native
+```
+
+```dart
+HoldButton(label: 'Hold to delete account', onConfirm: deleteAccount)                     // Flutter
+```
+
+The [getting started guide](https://isaacpitwa.github.io/tactile/docs/) covers setup, React Native dependencies and theming. Prefer a dependency? Every [release](https://github.com/isaacpitwa/tactile/releases) ships an Android library (AAR), an npm package for React Native and a Flutter package, built from the same source.
+
+## Catalog apps
+
+| App | Runs on | Get it |
+| --- | --- | --- |
+| [Compose catalog](apps/android-catalog) | Android | APK on each [release](https://github.com/isaacpitwa/tactile/releases) |
+| [React Native catalog](apps/rn-catalog) | Android, iOS (Expo) | Build from source |
+| [Flutter catalog](apps/flutter-catalog) | Android, iOS, web | [Open in your browser](https://isaacpitwa.github.io/tactile/preview/) |
+
+## How it works
 
 ```
-tokens/tactile.tokens.json        one source of motion, color, shape, type, haptics
+tokens/tactile.tokens.json        motion, color, shape, type, haptics
         │  npm run tokens
         ▼
 generated/tokens/                 TactileTokens.kt · tokens.ts · tokens.dart
-components/<category>/<slug>/     component.yaml (spec) + HoldButton.kt · HoldButton.tsx · hold_button.dart + examples/
+components/<category>/<slug>/     component.yaml (the spec) + .kt · .tsx · .dart + examples/
         │  npm run registry
         ▼
-registry/                         index.json · tokens.json · <slug>.json   (served statically; read by the CLI)
-        │  npm run sync  (same install path as `tactile add`)
+registry/                         served at isaacpitwa.github.io/tactile/r/, read by the CLI
+        │  npm run sync           (the same install path as `tactile add`)
         ▼
-platforms/android  platforms/react-native  platforms/flutter   (library packages, tests, CI)
+platforms/{android,react-native,flutter}     library packages and tests
+apps/{android-catalog,rn-catalog,flutter-catalog}   demo apps
+site/                             the website, deployed to GitHub Pages
 ```
+
+Every component has one spec and three implementations. `npm run spec:check` fails if any platform's parameters, required fields or defaults drift from the spec, and a component ships only when all three platforms pass.
 
 | Path | What it holds |
 | --- | --- |
-| `tokens/` | The design tokens. Springs are stored as duration + bounce and converted to stiffness and damping per platform. |
-| `components/` | **Source of truth.** One folder per component: spec, three implementations, examples, notes. |
-| `generated/` | Token files generated from `tokens/`. Committed; CI fails if stale. |
-| `registry/` | Generated registry JSON. Committed; CI fails if stale. |
-| `tooling/cli` | The `tactile` CLI (`init`, `add`, `list`). |
-| `tooling/codegen` | Token generator, registry builder, `sync`. |
-| `tooling/spec-check` | Parity checker: every platform's public API must match `component.yaml` (names, required/optional, defaults). |
-| `platforms/*` | Library packages and tests. Their `src` folders are synced from `components/` and not committed. |
+| `tokens/` | Design tokens. Springs are stored as duration and bounce, and converted to stiffness and damping for each platform. |
+| `components/` | **Source of truth.** One folder per component: spec, implementations, examples, notes. |
+| `generated/`, `registry/` | Generated from the above and committed; CI fails if they are stale. |
+| `tooling/` | The `tactile` CLI, code generators, parity checker and release scripts. |
+| `platforms/` | The Compose library, React Native package and Flutter package, with their tests. |
+| `apps/` | Catalog apps for each platform. |
+| `site/` | The website generator. |
 
-## Commands
+## Development
 
 ```bash
 npm install
-npm run build        # tokens -> registry -> sync into the three platform packages
-npm run check        # tokens:check, registry:check, spec:check, typecheck, unit tests
+npm run build        # tokens -> registry -> sync into platforms/ and apps/
+npm run check        # tokens, registry, parity, types, unit tests
+npm run site         # website -> site/dist
 
-# Platforms (after npm run build)
 (cd platforms/react-native && npm install --ignore-scripts && npm run typecheck)
-(cd platforms/android && ./gradlew :tactile:testDebugUnitTest :tactile:assembleRelease)
-(cd platforms/flutter && flutter analyze && flutter test)
+(cd platforms/android && ./gradlew :tactile:testDebugUnitTest :catalog:assembleDebug)
+(cd platforms/flutter && flutter test) && (cd apps/flutter-catalog && flutter test)
 ```
 
-## Adding a component
-
-1. Create `components/<category>/<slug>/component.yaml`: props with types, defaults and docs; events; states; motion roles; haptics; accessibility; one entry per platform.
-2. Write the three implementations. Read motion, color, shape and type only from the token file; use the same parameter names and defaults as the spec.
-3. Add one usage example per platform in `examples/`. They are compiled on every platform build.
-4. Add tests in each platform package: hold/drag behaviour, cancellation, disabled state, screen reader activation, reduced motion.
-5. Run `npm run build && npm run check`, then the three platform commands above.
-
-A component ships only when all three platforms pass.
-
-## Rules for every component
-
-- Dependencies: Compose uses AndroidX only; React Native uses Reanimated and worklets (plus optional `expo-haptics`); Flutter uses the SDK only.
-- Motion follows the finger: drags set position directly; only releases animate, using a token role.
-- Reduced motion swaps springs for short fades or instant changes.
-- Screen readers get a direct path: a gesture-only interaction must also work from one accessibility action.
-- RTL, font scaling, light and dark themes are supported.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for adding a component and cutting a release, and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## Licence
 
-Not chosen yet (see the architecture doc's open decisions). All code here is original to this project.
+Not chosen yet. All code in this repository is original to Tactile.

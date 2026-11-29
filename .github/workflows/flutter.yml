@@ -1,7 +1,7 @@
 name: Flutter
 on:
   pull_request:
-    paths: ["components/**", "tokens/**", "tooling/**", "platforms/flutter/**", ".github/workflows/flutter.yml"]
+    paths: ["components/**", "tokens/**", "tooling/**", "platforms/flutter/**", "apps/flutter-catalog/**", ".github/workflows/flutter.yml"]
   push:
     branches: [main]
 
@@ -17,7 +17,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
       - run: npm ci
       - run: npm run sync
-      - working-directory: platforms/flutter
+      - name: Package
+        working-directory: platforms/flutter
+        run: flutter pub get && flutter analyze && flutter test
+      - name: Catalog app
+        working-directory: apps/flutter-catalog
         run: flutter pub get && flutter analyze && flutter test

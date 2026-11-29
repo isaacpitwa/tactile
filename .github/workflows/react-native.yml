@@ -1,7 +1,7 @@
 name: React Native
 on:
   pull_request:
-    paths: ["components/**", "tokens/**", "tooling/**", "platforms/react-native/**", ".github/workflows/react-native.yml"]
+    paths: ["components/**", "tokens/**", "tooling/**", "platforms/react-native/**", "apps/rn-catalog/**", ".github/workflows/react-native.yml"]
   push:
     branches: [main]
 
@@ -16,5 +16,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run sync
-      - working-directory: platforms/react-native
+      - name: Package
+        working-directory: platforms/react-native
         run: npm ci --ignore-scripts && npm run typecheck
+      - name: Catalog app (type check and a real Metro bundle)
+        working-directory: apps/rn-catalog
+        run: npm ci && npm run typecheck && npm run bundle:check
+        env:
+          CI: 1
+          EXPO_NO_TELEMETRY: 1
