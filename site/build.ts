@@ -1,7 +1,7 @@
 // Builds the docs website (GitHub Pages) from the registry, the component specs and docs/.
 // Usage: npm run site            -> site/dist
 // Env:   SITE_BASE (default "/tactile/"), PREVIEW_DIR (default apps/flutter-catalog/build/web)
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { marked } from "marked";
 import type { Platform, RegistryIndex, RegistryItem } from "../tooling/cli/src/registry.ts";
@@ -210,6 +210,17 @@ ${appsSection()}
   return page({ title: "Tactile · animated components for Compose, React Native and Flutter", description: "Designed, animated mobile components with the same API, look and motion on Jetpack Compose, React Native and Flutter.", path: "", body });
 }
 
+/** Recursive copy with plain file operations; fs.cpSync fails on some mounted and network file systems. */
+function copyDir(from: string, to: string) {
+  mkdirSync(to, { recursive: true });
+  for (const entry of readdirSync(from, { withFileTypes: true })) {
+    const source = join(from, entry.name);
+    const target = join(to, entry.name);
+    if (entry.isDirectory()) copyDir(source, target);
+    else copyFileSync(source, target);
+  }
+}
+
 function write(path: string, content: string) {
   const target = join(OUT, path);
   mkdirSync(dirname(target), { recursive: true });
@@ -218,8 +229,8 @@ function write(path: string, content: string) {
 
 const index = JSON.parse(readFileSync(join(REGISTRY_DIR, "index.json"), "utf8")) as RegistryIndex;
 rmSync(OUT, { recursive: true, force: true });
-cpSync(join(ROOT, "site/assets"), join(OUT, "assets"), { recursive: true });
-cpSync(REGISTRY_DIR, join(OUT, "r"), { recursive: true });
+copyDir(join(ROOT, "site/assets"), join(OUT, "assets"));
+copyDir(REGISTRY_DIR, join(OUT, "r"));
 write(".nojekyll", "");
 
 write("index.html", home(index));
@@ -263,7 +274,7 @@ ${index.items.map((i) => `- [${i.name}](${ORIGIN}${url(`components/${i.slug}/`)}
 `);
 
 if (existsSync(join(PREVIEW_DIR, "index.html"))) {
-  cpSync(PREVIEW_DIR, join(OUT, "preview"), { recursive: true });
+  copyDir(PREVIEW_DIR, join(OUT, "preview"));
   console.log(`preview: copied ${relative(ROOT, PREVIEW_DIR)}`);
 } else {
   write("preview/index.html", `<!doctype html><meta charset="utf-8"><body style="font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0;color:#5d6170">Live preview is built in CI (flutter build web in apps/flutter-catalog).</body>`);
