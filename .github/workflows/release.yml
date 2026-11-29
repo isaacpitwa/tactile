@@ -1,0 +1,55 @@
+name: Release
+# Push a tag like v0.2.0 (or v0.2.0-beta.1 for a prerelease) to publish a GitHub release.
+# The tag must match every package's version and have a CHANGELOG.md section: npm run version:check -- v0.2.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Check versions and changelog
+        run: npm run version:check -- "$TAG"
+      - run: npm run check
+      - run: npm run sync
+      - name: Package registry, CLI, React Native and Flutter
+        run: |
+          V="${TAG#v}"
+          mkdir -p out
+          (cd registry && zip -qr "../out/tactile-registry-$V.zip" .)
+          npm run build --workspace tooling/cli
+          npm pack --workspace tooling/cli --pack-destination out
+          (cd platforms/react-native && npm pack --pack-destination ../../out)
+          (cd platforms/flutter && zip -qr "../../out/tactile-flutter-$V.zip" lib pubspec.yaml analysis_options.yaml)
+      - name: Build Android library and catalog APK
+        run: |
+          V="${TAG#v}"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
+          (cd platforms/android && ./gradlew :tactile:assembleRelease :catalog:assembleDebug)
+          cp platforms/android/tactile/build/outputs/aar/tactile-release.aar "out/tactile-android-$V.aar"
+          cp apps/android-catalog/build/outputs/apk/debug/catalog-debug.apk "out/tactile-catalog-android-$V.apk"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run --silent release:notes -- "$TAG" > notes.md
+          PRERELEASE=""
+          case "$TAG" in *-*) PRERELEASE="--prerelease" ;; esac
+          gh release create "$TAG" out/* --title "Tactile ${TAG}" --notes-file notes.md $PRERELEASE

@@ -1,6 +1,6 @@
 name: tactile
 description: Designed, animated components with the same API, look and motion as the Compose and React Native versions.
-version: 0.1.0
+version: 0.1.0-alpha.1
 publish_to: none # until the package name is confirmed on pub.dev
 
 environment:
